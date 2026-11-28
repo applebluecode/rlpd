@@ -1,0 +1,6 @@
+{
+  "include": ["src", "scripts", "configs"],
+  "extraPaths": ["src"],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic"
+}

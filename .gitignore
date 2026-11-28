@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# MuJoCo runtime log
+MUJOCO_LOG.TXT

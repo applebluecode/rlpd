@@ -404,7 +404,11 @@ class SACLearner(Agent):
             raise ValueError(f"utd_ratio must be >= 1, got {utd_ratio}.")
 
         batch = self._prepare_batch(batch)
-        batch_size = batch["observations"].shape[0]
+        observations = batch["observations"]
+        if isinstance(observations, dict):
+            batch_size = next(iter(observations.values())).shape[0]
+        else:
+            batch_size = observations.shape[0]
         if batch_size % utd_ratio != 0:
             raise ValueError(
                 f"Batch size {batch_size} is not divisible by utd_ratio "

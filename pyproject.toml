@@ -8,9 +8,19 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "gymnasium>=1.0",
+    "minari[hf,hdf5]>=0.6",
     "numpy>=1.24",
+    "pillow>=10",
     "torch>=2.2",
+    "tqdm>=4.60",
 ]
+
+[project.optional-dependencies]
+logging = ["wandb>=0.16"]
+mujoco = ["mujoco>=3.1"]
+robotics = ["gymnasium-robotics>=1.4.2", "mujoco>=3.1"]
+minigrid = ["minigrid>=3.0"]
 
 [project.scripts]
 rlpd = "rlpd:main"
